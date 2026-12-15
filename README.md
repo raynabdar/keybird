@@ -143,3 +143,29 @@ The project licence will be specified in the repository's `LICENSE` file.
   <br />
   <sub>Type without limits.</sub>
 </p>
+
+
+## Support Keybird
+
+Keybird is built to make mobile typing more powerful, accessible, and open.
+
+Your support helps us dedicate more time to development, improve performance, expand language support, and keep Keybird open source.
+
+<p align="center">
+  <strong>Help us build the future of mobile typing.</strong>
+  <br />
+  Every contribution makes a difference.
+</p>
+
+<p align="center">
+  <a href="https://github.com/sponsors/YOUR_USERNAME">
+    <img src="https://img.shields.io/badge/Sponsor-Keybird-DB61A2?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor Keybird" />
+  </a>
+  <a href="https://ko-fi.com/YOUR_USERNAME">
+    <img src="https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Thank you for supporting open-source development.</sub>
+</p>

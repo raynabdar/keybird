@@ -1,4 +1,4 @@
-# Keybird
+# Keybird — A limitless, desktop-inspired AI keyboard
 
 <p align="center">
   <img src="./Keybird%20Logo%20on%20Warm%20Gradient.png" alt="Keybird Logo" width="100%" />

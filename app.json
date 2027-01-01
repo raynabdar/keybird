@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Keybird",
+    "slug": "keybird",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "keybird",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "me.raynabdar.keybird",
+      "infoPlist": {
+        "CFBundleDisplayName": "Keybird"
+      }
+    },
+    "android": {
+      "package": "me.raynabdar.keybird",
+      "adaptiveIcon": {
+        "backgroundColor": "#E8A860",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": []
+    },
+    "web": {
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#E8A860",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 160
+        }
+      ],
+      "./plugins/withKeybirdIme.js"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "replace-with-eas-project-id"
+      },
+      "iosShippingEnabled": false
+    }
+  }
+}

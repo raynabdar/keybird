@@ -1,0 +1,6 @@
+---
+description: Keybird project instructions
+alwaysApply: true
+---
+
+Follow AGENTS.md at the repo root. Android ships first. Keep shared TypeScript platform-agnostic. Gate native IME code behind modules/keybird-ime and Platform checks. Do not log typed text, clipboard contents, or secrets.

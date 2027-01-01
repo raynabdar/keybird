@@ -7,165 +7,100 @@
 <p align="center">
   <strong>A better way to type on mobile.</strong>
   <br />
-  An open-source Android keyboard built for speed, productivity, and freedom.
+  An open-source keyboard built for speed, productivity, and freedom.
 </p>
 
-<p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#vision">Vision</a> ·
-  <a href="#technology">Technology</a> ·
-  <a href="#roadmap">Roadmap</a> ·
-  <a href="#contributing">Contributing</a>
-</p>
-
----
+Android ships first. iOS comes later on the same shared TypeScript core.
 
 ## About
 
-**Keybird** is an open-source mobile keyboard project designed to make typing more powerful, flexible, and productive.
+**Keybird** is an open-source mobile keyboard for people who want desktop-style control on a phone: fast typing, multilingual input, clipboard history, text recovery, and familiar editing shortcuts.
 
-Inspired by desktop productivity workflows, Keybird aims to bring advanced text editing, multilingual communication, voice input, and intelligent clipboard management to mobile devices.
-
-The goal is simple: make mobile typing feel less restrictive.
-
-Android is the primary development platform, with native iOS support planned for the future.
+The system keyboard itself is native, because Android and iOS require an IME / keyboard extension. The companion app, settings, clipboard manager, and typing engine are shared TypeScript on Expo so iOS can reuse them later.
 
 ## Features
 
-Keybird is being developed with the following capabilities in mind:
+- Fast typing with a native Android input method
+- English and Bangla (phonetic) typing lab
+- Clipboard history and pinned snippets, stored locally
+- Undo, redo, copy, paste, and cursor shortcuts in the typing lab
+- Themes, keyboard height, and language switching
+- Privacy-first, local storage, no account required
 
-- **Fast Typing** — Responsive input and a lightweight keyboard experience.
-- **Multilingual Typing** — Support for multiple languages, transliteration, and language conversion.
-- **Speech-to-Text** — Voice typing with multilingual recognition capabilities.
-- **Clipboard Manager** — Clipboard history, saved snippets, and quick text reuse.
-- **Text Recovery** — Undo, redo, and recovery of accidentally deleted text where supported.
-- **Desktop-Style Shortcuts** — Familiar editing commands such as Ctrl+Z, Ctrl+Y, copy, paste, and cursor navigation.
-- **Customisation** — Personalised layouts, themes, keyboard height, and interaction settings.
-- **Privacy First** — A local-first approach with minimal collection of personal data.
+## Stack
 
-*Features are subject to development and platform limitations.*
+See [`docs/TECH_STACK.md`](./docs/TECH_STACK.md). Short version:
 
-## Vision
+- Companion app: Expo SDK 58 + Expo Router + TypeScript
+- System keyboard: native Android `InputMethodService` in `modules/keybird-ime`
+- Builds: EAS APK for testing, AAB for Play internal testing
+- iOS: config reserved, shipping disabled
 
-Keybird aims to bridge the gap between mobile typing and desktop-level productivity.
+## Setup
 
-We want to build a keyboard that gives users greater control over how they type, edit, communicate, and manage text.
+Requirements: Node 22+, npm, and for device builds either Android Studio or an Expo account for EAS.
 
-Our long-term vision includes:
+```bash
+npm install
+npm start
+```
 
-- A powerful Android keyboard.
-- Native iOS keyboard support.
-- An extensible multilingual typing engine.
-- Advanced text editing and recovery tools.
-- A privacy-focused ecosystem for mobile productivity.
+Then:
 
-## Technology
+```bash
+npm run android          # open on Android emulator/device
+npm run lint
+npm run typecheck
+npm test
+```
 
-Keybird prioritises native performance and reliability.
+### Android preview build
 
-| Component | Technology |
-|---|---|
-| Android keyboard engine | Kotlin |
-| Android platform | Android SDK |
-| Keyboard interface | Custom Android Views |
-| Companion settings app | Jetpack Compose |
-| Asynchronous processing | Kotlin Coroutines & Flow |
-| Local database | Room / SQLite |
-| Preferences | DataStore |
-| Build system | Gradle Kotlin DSL |
-| Future iOS engine | Swift |
-| Shared business logic | Kotlin Multiplatform (where appropriate) |
+```bash
+npx eas-cli@latest login
+npx eas-cli@latest build --platform android --profile preview
+```
 
-The keyboard engine is designed to remain native rather than relying on a cross-platform runtime.
+The preview profile produces an APK you can sideload. After install:
 
-## Development Roadmap
+1. Open Keybird.
+2. Enable Keybird in system keyboard settings.
+3. Switch to Keybird and type in another app.
 
-Keybird is being developed incrementally.
+A development or preview build is required for the native IME. Expo Go can run the companion screens, but it cannot load the custom keyboard service.
 
-- [ ] Native Android keyboard foundation
-- [ ] Basic keyboard layouts and text input
-- [ ] Language switching
-- [ ] Keyboard performance optimisation
-- [ ] Clipboard history and saved snippets
-- [ ] Text recovery and editing shortcuts
-- [ ] Multilingual text conversion
-- [ ] Speech-to-text
-- [ ] Themes and personalisation
-- [ ] Advanced productivity features
-- [ ] Native iOS keyboard
-- [ ] Cross-platform shared logic
+### iOS
 
-This roadmap may evolve as the project develops.
+iOS is intentionally not a current ship target. `app.json` already contains the iOS bundle identifier. See [`native/ios/README.md`](./native/ios/README.md).
+
+## Project docs
+
+- [`docs/TECH_STACK.md`](./docs/TECH_STACK.md) — chosen stack and rejected alternatives
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — modules and data flow
+- [`docs/ROADMAP.md`](./docs/ROADMAP.md) — milestones
+- [`AGENTS.md`](./AGENTS.md) — instructions for coding agents
 
 ## Privacy
 
-Privacy is a fundamental design principle.
-
-Keybird aims to:
-
-- Keep typing functionality local wherever possible.
-- Avoid collecting users' typed content.
-- Avoid unnecessary network requests.
-- Handle clipboard data responsibly.
-- Never log passwords or sensitive input.
-- Give users control over stored data.
+Keybird keeps typing, clipboard history, and settings on the device. Do not log keystrokes or clipboard contents. Password fields must not feed clipboard history or learning.
 
 ## Contributing
 
-Keybird is an open-source project, and contributions are welcome.
-
-You can contribute through:
-
-- Bug reports.
-- Feature suggestions.
-- Code contributions.
-- Performance improvements.
-- Language support.
-- Documentation.
-- Testing on different Android devices.
-
-Before submitting significant changes, please discuss the proposed implementation through a GitHub issue.
-
-## Project Status
-
-Keybird is currently under active development.
-
-Some features are planned and may not yet be available. Follow the repository for development updates and future releases.
+Open an issue before large changes. Follow `AGENTS.md`. Keep pull requests additive and covered by tests for engine logic.
 
 ## License
 
-The project licence will be specified in the repository's `LICENSE` file.
+GPL-3.0. See [`LICENSE`](./LICENSE).
 
----
-
-<p align="center">
-  <strong>Keybird</strong>
-  <br />
-  <sub>Type without limits.</sub>
-</p>
-
-
-## Support Keybird
+## Support
 
 Keybird is built to make mobile typing more powerful, accessible, and open.
 
-Your support helps us dedicate more time to development, improve performance, expand language support, and keep Keybird open source.
-
 <p align="center">
-  <strong>Help us build the future of mobile typing.</strong>
-  <br />
-  Every contribution makes a difference.
-</p>
-
-<p align="center">
-  <a href="https://github.com/sponsors/YOUR_USERNAME">
+  <a href="https://github.com/sponsors/raynabdar">
     <img src="https://img.shields.io/badge/Sponsor-Keybird-DB61A2?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor Keybird" />
   </a>
-  <a href="https://ko-fi.com/YOUR_USERNAME">
+  <a href="https://ko-fi.com/raynabdar">
     <img src="https://img.shields.io/badge/Support%20on-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support on Ko-fi" />
   </a>
-</p>
-
-<p align="center">
-  <sub>Thank you for supporting open-source development.</sub>
 </p>

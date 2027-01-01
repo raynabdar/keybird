@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="keybird_ime_label">Keybird</string>
+  <string name="keybird_subtype_en">Keybird English</string>
+  <string name="keybird_subtype_bn">Keybird Bangla</string>
+</resources>
